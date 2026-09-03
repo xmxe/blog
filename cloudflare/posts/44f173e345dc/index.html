@@ -1036,6 +1036,21 @@ claude <span class="token parameter variable">--worktree</span> bugfix-123<span 
 npx skills <span class="token function">add</span> https://github.com/anthropics/skills <span class="token parameter variable">--skill</span> pptx
 <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
+<h2 id="设置自动编辑权限"><a href="#设置自动编辑权限" class="headerlink" title="设置自动编辑权限"></a>设置自动编辑权限</h2><ol>
+<li><p>快捷键快速切换<br>在CLI会话中，按下<strong>Shift+Tab</strong>键，可以循环切换<code>default</code> → <code>acceptEdits</code> → <code>plan</code>模式。</p>
+</li>
+<li><p>启动时指定模式<br>在启动Claude Code时，通过<code>--permission-mode</code>参数指定。例如，想直接进入<code>acceptEdits</code>模式：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">claude --permission-mode acceptEdits<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>如果想直接跳过所有权限（高风险）</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">claude --dangerously-skip-permissions<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+</li>
+<li><p>设为默认模式<br>如果想让Claude Code每次都自动以某个模式启动，可以修改配置文件（例如项目下的<code>.claude/settings.json</code>或用户级的<code>~/.claude/settings.json</code>）。比如，将<code>acceptEdits</code>设为默认：</p>
+<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">&#123;</span>
+    <span class="token property">"permissions"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+        <span class="token property">"defaultMode"</span><span class="token operator">:</span> <span class="token string">"acceptEdits"</span>
+    <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
+</ol>
 
                 
             </div>

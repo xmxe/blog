@@ -9,8 +9,7 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 
 ### [Typora](https://typora.io/)
 
-> 找到/Applications/Typora.app/Contents/Resources/TypeMark/page-dist/static/js/LicenseIndex.180dd4c7.5dc16d09.chunk.js这一行代码`e.hasActivated = "true" == e.hasActivated`
-> 改为`e.hasActivated = "true" == "true"`保存即可。
+> `/Applications/Typora.app/Contents/Resources/TypeMark/page-dist/static/js/LicenseIndex.180dd4c7.5dc16d09.chunk.js`这一行代码`e.hasActivated = "true" == e.hasActivated`改为`e.hasActivated = "true" == "true"`保存即可。
 
 ### [Navicat](https://www.navicat.com.cn/download/navicat-premium)
 
@@ -26,8 +25,9 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 
 ### [Git](https://git-scm.com/download/mac)
 
-> [起步-安装-Git](https://git-scm.com/book/zh/v2/起步-安装-Git)
+> [Mac安装Git](https://git-scm.com/install/mac)
 > 源码构建：准备Git依赖库autotools、curl、zlib、openssl、expat和libiconv，如果报错缺少环境可以使用`brew install autoconf`安装
+> [起步-安装-Git](https://git-scm.com/book/zh/v2/起步-安装-Git)
 >
 > ```bash
 > tar -zxf git-2.8.0.tar.gz
@@ -127,13 +127,12 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 
 |                           (●'◡'●)                           |                           (●ˇ∀ˇ●)                            |                            (✿◡‿◡)                            |                          ( $ _ $ )                           |
 | :---------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
-|       [BetterZip](https://macitbetter.com/downloads/)       |  [Affinity Photo](https://affinity.serif.com/zh-cn/photo/)   |             [Termius](https://www.termius.com/)              |       [MySQL](https://dev.mysql.com/downloads/mysql/)        |
-|  [Clash X](https://github.com/yichengchen/clashX/releases)  |         [iShot](https://www.better365.cn/apps.html)          | [ChromeMac](https://google.cn/chrome?standalone=1&platform=mac)、[ChromeWin](https://google.cn/chrome?standalone=1&platform=win64) | [右键助手专业版](https://apps.apple.com/cn/app/%E5%8F%B3%E9%94%AE-%E4%B8%93%E4%B8%9A%E7%89%88/id6473515689) |
+|       [BetterZip](https://macitbetter.com/downloads/)       |  [Affinity Photo](https://affinity.serif.com/zh-cn/photo/)   | [ChromeMac](https://google.cn/chrome?standalone=1&platform=mac)、[ChromeWin](https://google.cn/chrome?standalone=1&platform=win64) |       [MySQL](https://dev.mysql.com/downloads/mysql/)        |
 |  [Final Cut Pro](https://www.apple.com.cn/final-cut-pro/)   |            [NDM](https://neatdownloadmanager.com)            |    [App Cleaner & Uninstaller](https://app-cleaner.com/)     |          [NodeJS](https://nodejs.org/en/download/)           |
 | [Java](https://www.oracle.com/java/technologies/downloads/) |      [Python](https://www.python.org/downloads/macos/)       |      [VS Code](https://code.visualstudio.com/Download)       |     [Sublime Text](https://www.sublimetext.com/download)     |
 |      [Intellij IDEA](https://www.jetbrains.com/idea/)       | [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html) |       [PDF Reader Pro](https://www.pdfreaderpro.com/)        |                   [IINA](https://iina.io/)                   |
 |                [Fliqlo](https://fliqlo.com/)                |    [Mac EveryThing](https://tool.atomtech.top/index.html)    | [android-file-transfer](https://formulae.brew.sh/cask/android-file-transfer) | [Permute 3](https://apps.apple.com/cn/app/permute-3/id1444998321) |
-|             [Downie 4](https://www.downie.cn/)              |                                                              |                                                              |                                                              |
+|             [Downie 4](https://www.downie.cn/)              |         [iShot](https://www.better365.cn/apps.html)          | [右键助手专业版](https://apps.apple.com/cn/app/%E5%8F%B3%E9%94%AE-%E4%B8%93%E4%B8%9A%E7%89%88/id6473515689) |                                                              |
 
 
 ## Mac安装软件

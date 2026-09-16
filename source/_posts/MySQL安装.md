@@ -238,14 +238,18 @@ GRANT ALL PRIVILEGES ON *.* TO 'myuser'@'192.168.1.3' IDENTIFIED BY 'mypassword'
 #### 8.创建用户
 
 ```sql
--- 创建用户
-CREATE USER 'username'@'host' IDENTIFIED BY 'password';
--- 授权
-GRANT ALL PRIVILEGES ON my_database.* TO 'username'@'host';
+-- 仅允许从本机登录（最安全）
+CREATE USER 'newuser'@'localhost' IDENTIFIED BY '你的强密码';
+-- 允许从任何主机登录（生产环境慎用）
+CREATE USER 'newuser'@'%' IDENTIFIED BY '你的强密码';
+-- 授权库所有表的全部权限
+GRANT ALL PRIVILEGES ON my_database.* TO 'username'@'localhost';
 -- 只授予部分权限
-GRANT SELECT, INSERT ON my_database.* TO 'username'@'host';
+GRANT SELECT, INSERT ON my_database.* TO 'username'@'localhost';
 -- 刷新权限
 flush privileges;
+-- 删除用户
+DROP USER 'newuser'@'localhost';
 ```
 
 #### 9. 其他

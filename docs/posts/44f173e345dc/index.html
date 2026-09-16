@@ -1018,25 +1018,23 @@
 </tr>
 </tbody></table>
 <p>⚠️ <strong>注意</strong>：老命令<code>/pr-comments</code>和<code>/vim</code>已移除。看PR评论直接让Claude看，Vim模式去<code>/config</code>Editor mode里切。</p>
-<h2 id="worktree"><a href="#worktree" class="headerlink" title="worktree"></a>worktree</h2><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 在仓库根目录下，为feature-auth功能创建一个独立的worktree并启动Claude</span>
+<h2 id="日常操作"><a href="#日常操作" class="headerlink" title="日常操作"></a>日常操作</h2><h3 id="WorkTree"><a href="#WorkTree" class="headerlink" title="WorkTree"></a>WorkTree</h3><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 在仓库根目录下，为feature-auth功能创建一个独立的worktree并启动Claude</span>
 claude <span class="token parameter variable">--worktree</span> feature-auth
-
 <span class="token comment"># 再开一个终端，为bugfix任务启动另一个独立会话</span>
-claude <span class="token parameter variable">--worktree</span> bugfix-123<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+claude <span class="token parameter variable">--worktree</span> bugfix-123<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 
 <ul>
 <li><strong>默认位置</strong>：worktree默认创建在仓库根目录下的<code>.claude/worktrees/&lt;你给的名字&gt;/</code>。</li>
 <li><strong>默认分支</strong>：新worktree默认基于仓库的远程默认分支（如<code>origin/main</code>）创建。你也可以在设置中配置<code>worktree.baseRef: &quot;head&quot;</code>来让它基于当前的本地HEAD。</li>
 </ul>
-<h2 id="安装插件"><a href="#安装插件" class="headerlink" title="安装插件"></a>安装插件</h2><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 添加官方Skill市场</span>
+<h3 id="安装插件"><a href="#安装插件" class="headerlink" title="安装插件"></a>安装插件</h3><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 添加官方Skill市场</span>
 /plugin marketplace <span class="token function">add</span> anthropics/
 <span class="token comment"># 安装Document Skills包</span>
 /plugin <span class="token function">install</span> document-skills@anthropic-agent-skills
 <span class="token comment"># 还有另一种通过npx命令来安装指定Skill的方式，比如直接安装pptx skill</span>
-npx skills <span class="token function">add</span> https://github.com/anthropics/skills <span class="token parameter variable">--skill</span> pptx
-<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+npx skills <span class="token function">add</span> https://github.com/anthropics/skills <span class="token parameter variable">--skill</span> pptx<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
-<h2 id="设置自动编辑权限"><a href="#设置自动编辑权限" class="headerlink" title="设置自动编辑权限"></a>设置自动编辑权限</h2><ol>
+<h3 id="设置自动编辑权限"><a href="#设置自动编辑权限" class="headerlink" title="设置自动编辑权限"></a>设置自动编辑权限</h3><ol>
 <li><p>快捷键快速切换<br>在CLI会话中，按下<strong>Shift+Tab</strong>键，可以循环切换<code>default</code> → <code>acceptEdits</code> → <code>plan</code>模式。</p>
 </li>
 <li><p>启动时指定模式<br>在启动Claude Code时，通过<code>--permission-mode</code>参数指定。例如，想直接进入<code>acceptEdits</code>模式：</p>
@@ -1051,6 +1049,53 @@ npx skills <span class="token function">add</span> https://github.com/anthropics
     <span class="token punctuation">&#125;</span>
 <span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
 </ol>
+<h3 id="安装MCP"><a href="#安装MCP" class="headerlink" title="安装MCP"></a>安装MCP</h3><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># MySQL</span>
+claude mcp <span class="token function">add</span> mysql -- npx @benborla29/mcp-server-mysql
+<span class="token comment"># GitHub</span>
+claude mcp <span class="token function">add</span> github <span class="token parameter variable">--transport</span> http https://api.githubcopilot.com/mcp <span class="token parameter variable">-H</span> <span class="token string">"Authorization: Bearer 你的_GITHUB_TOKEN"</span>
+<span class="token comment"># wheel-hub MCP（专门为“找轮子”设计）</span>
+claude mcp <span class="token function">add</span> wheel-hub <span class="token parameter variable">--env</span> <span class="token assign-left variable">GITHUB_TOKEN</span><span class="token operator">=</span>你的token -- npx <span class="token parameter variable">-y</span> @wheel-hub/mcp<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>也可以手动编辑配置文件（通常是 <code>~/.claude/.mcp.json</code>），加入类似下面的内容：</p>
+<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"mcpServers"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+    <span class="token property">"mysql"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+        <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"stdio"</span><span class="token punctuation">,</span>
+        <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"npx"</span><span class="token punctuation">,</span>
+        <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"-y"</span><span class="token punctuation">,</span> <span class="token string">"@benborla29/mcp-server-mysql"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+        <span class="token property">"env"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+            <span class="token property">"MYSQL_HOST"</span><span class="token operator">:</span> <span class="token string">"localhost"</span><span class="token punctuation">,</span>
+            <span class="token property">"MYSQL_PORT"</span><span class="token operator">:</span> <span class="token string">"3306"</span><span class="token punctuation">,</span>
+            <span class="token property">"MYSQL_USER"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+            <span class="token property">"MYSQL_PASS"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+            <span class="token property">"MYSQL_DB"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+            <span class="token property">"ALLOW_DDL_OPERATION"</span><span class="token operator">:</span> <span class="token string">"true"</span><span class="token punctuation">,</span>
+            <span class="token property">"ALLOW_DELETE_OPERATION"</span><span class="token operator">:</span> <span class="token string">"true"</span><span class="token punctuation">,</span>
+            <span class="token property">"ALLOW_UPDATE_OPERATION"</span><span class="token operator">:</span> <span class="token string">"true"</span><span class="token punctuation">,</span>
+            <span class="token property">"ALLOW_INSERT_OPERATION"</span><span class="token operator">:</span> <span class="token string">"true"</span>
+        <span class="token punctuation">&#125;</span>
+    <span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+      <span class="token property">"github"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+          <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"http"</span><span class="token punctuation">,</span>
+          <span class="token property">"url"</span><span class="token operator">:</span> <span class="token string">"https://api.githubcopilot.com/mcp/"</span><span class="token punctuation">,</span>
+          <span class="token property">"headers"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+              <span class="token property">"Authorization"</span><span class="token operator">:</span> <span class="token string">"Bearer $&#123;GITHUB_TOKEN&#125;"</span> 支持环境变量
+          <span class="token punctuation">&#125;</span>
+      <span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+      <span class="token property">"wheel-hub"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+          <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"stdio"</span><span class="token punctuation">,</span>
+          <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"npx"</span><span class="token punctuation">,</span>
+          <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+            <span class="token string">"-y"</span><span class="token punctuation">,</span>
+            <span class="token string">"@wheel-hub/mcp"</span>
+          <span class="token punctuation">]</span><span class="token punctuation">,</span>
+          <span class="token property">"env"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+            <span class="token property">"GITHUB_TOKEN"</span><span class="token operator">:</span> <span class="token string">"xx"</span>
+          <span class="token punctuation">&#125;</span>
+        <span class="token punctuation">&#125;</span>
+  <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
 
                 
             </div>
@@ -1290,37 +1335,35 @@ npx skills <span class="token function">add</span> https://github.com/anthropics
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="far fa-dot-circle"></i>&nbsp;本篇
-            </div>
+                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
             <div class="card">
-                <a href="/blog/posts/44f173e345dc/">
+                <a href="/blog/posts/512057641fdb/">
                     <div class="card-image">
                         
-                        <img src="https://pica.zhimg.com/v2-ffd689aa7ad0e88cf332f99ab4e97f4e_1440w.jpg" class="responsive-img" alt="学习智能体">
+                        <img src="https://picx.zhimg.com/70/v2-a4fd8d8df6bc00cb2e5bc0b8ea724412_1440w.avis" class="responsive-img" alt="C语言">
                         
-                        <span class="card-title">学习智能体</span>
+                        <span class="card-title">C语言</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            Claude Code命令基本用法
-在会话里直接敲/弹出所有可用命令，支持字母过滤。
+                            宏宏（Macro）是C语言中的一种预处理指令，简单说就是**”代码的自动替换工具”**。用最直白的话讲：
 
-命令只有放在消息开头才会被识别，后续文字作为参数（如/plan 修复登录的bug）。
+宏就是给一段代码起个名字，编译前把名字替换成对应的代码。
 
-参数约定：&lt;arg&gt;表示必填，[arg]表示可选。
-
+宏的本质：编译前的”查找替换”宏是在编译之前（预处理阶段）由预处理器处理
                         
-                        
+
                     </div>
                     <div class="publish-info">
                         <span class="publish-date">
                             <!--
-                            <i class="far fa-clock fa-fw icon-date"></i>2026-06-30
+                            <i class="far fa-clock fa-fw icon-date"></i>2026-09-08
                             -->
+
                             
                                 <i class="fas fa-user fa-fw"></i>
                                 <a href="/blog/about" >
@@ -1330,18 +1373,18 @@ npx skills <span class="token function">add</span> https://github.com/anthropics
                         </span>
                         <span class="publish-author">
                             
+                                <i class="fas fa-bookmark fa-fw icon-category"></i>
                                 
-                                
-                                <a href="/blog/tags/%E9%9A%8F%E7%AC%94/">
-                                    <span class="chip bg-color">随笔</span>
-                                </a>
+                                    <a href="/blog/categories/C/" class="post-category">
+                                        C
+                                    </a>
                                 
                             
-                            
+
                         </span>
                     </div>
                 </div>
-
+                
             </div>
         </div>
         

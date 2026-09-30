@@ -531,32 +531,11 @@
                 <h2 id="Mac软件推荐"><a href="#Mac软件推荐" class="headerlink" title="Mac软件推荐"></a>Mac软件推荐</h2><h3 id="Typora"><a href="#Typora" class="headerlink" title="Typora"></a><a target="_blank" rel="noopener" href="https://typora.io/">Typora</a></h3><blockquote>
 <p><code>/Applications/Typora.app/Contents/Resources/TypeMark/page-dist/static/js/LicenseIndex.180dd4c7.5dc16d09.chunk.js</code>这一行代码<code>e.hasActivated = &quot;true&quot; == e.hasActivated</code>改为<code>e.hasActivated = &quot;true&quot; == &quot;true&quot;</code>保存即可。</p>
 </blockquote>
-<h3 id="Navicat"><a href="#Navicat" class="headerlink" title="Navicat"></a><a target="_blank" rel="noopener" href="https://www.navicat.com.cn/download/navicat-premium">Navicat</a></h3><blockquote>
-<p>Navicat Premium16脚本重置试用日期，项目地址<a target="_blank" rel="noopener" href="https://gitee.com/ProgHub/unlimited_trial_navicat_premium">点这里</a>，下面为reset_navicat.sh源码</p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
-defaults delete com.navicat.NavicatPremium 91F6C435D172C8163E0689D3DAD3F3E9
-defaults delete com.navicat.NavicatPremium B966DBD409B87EF577C9BBF3363E9614
-<span class="token function">rm</span> <span class="token parameter variable">-rf</span> ~/Library/Application<span class="token punctuation">\</span> Support/PremiumSoft<span class="token punctuation">\</span> CyberTech/Navicat<span class="token punctuation">\</span> CC/Navicat<span class="token punctuation">\</span> Premium/<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-
-</blockquote>
-<h3 id="Git"><a href="#Git" class="headerlink" title="Git"></a><a target="_blank" rel="noopener" href="https://git-scm.com/download/mac">Git</a></h3><blockquote>
-<p><a target="_blank" rel="noopener" href="https://git-scm.com/install/mac">Mac安装Git</a><br>源码构建：准备Git依赖库autotools、curl、zlib、openssl、expat和libiconv，如果报错缺少环境可以使用<code>brew install autoconf</code>安装<br><a target="_blank" rel="noopener" href="https://git-scm.com/book/zh/v2/%E8%B5%B7%E6%AD%A5-%E5%AE%89%E8%A3%85-Git">起步-安装-Git</a></p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">tar</span> <span class="token parameter variable">-zxf</span> git-2.8.0.tar.gz
-<span class="token builtin class-name">cd</span> git-2.8.0
-<span class="token function">make</span> configure
-./configure <span class="token parameter variable">--prefix</span><span class="token operator">=</span>/Users/ventura/Downloads/git
-<span class="token function">make</span>
-<span class="token function">make</span> <span class="token assign-left variable">prefix</span><span class="token operator">=</span>/Users/ventura/Downloads/git <span class="token function">install</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-
-</blockquote>
-<h3 id="CleanMyMac-X"><a href="#CleanMyMac-X" class="headerlink" title="CleanMyMac X"></a><a target="_blank" rel="noopener" href="https://www.cleanmymac.cn/">CleanMyMac X</a></h3><blockquote>
-<p>清理垃圾时一直让输密码解决方案：<br><code>sudo launchctl load -w /Library/LaunchDaemons/com.macpaw.CleanMyMac.Agent.plist</code></p>
-</blockquote>
 <h3 id="Command-Line-Tools"><a href="#Command-Line-Tools" class="headerlink" title="Command Line Tools"></a><a target="_blank" rel="noopener" href="https://developer.apple.com/download/all/">Command Line Tools</a></h3><blockquote>
 <p>安装：在终端使用<code>xcode-select --install</code>命令<br>卸载：<code>sudo rm -rf /Library/Developer/CommandLineTools</code></p>
 </blockquote>
 <h3 id="Homebrew"><a href="#Homebrew" class="headerlink" title="Homebrew"></a><a target="_blank" rel="noopener" href="https://brew.sh/zh-cn/">Homebrew</a></h3><blockquote>
-<p>安装Homebrew需要先安装[CommandLineTools](#Command Line Tools)。通过<code>brew install</code>安装软件的路径为<code>/usr/local/Cellar</code>然后将下载的可执行二进制程序软连接到<code>/usr/local/bin</code></p>
+<p>安装Homebrew需要先安装[CommandLineTools](#Command Line Tools)。</p>
 </blockquote>
 <table>
 <thead>
@@ -566,15 +545,123 @@ defaults delete com.navicat.NavicatPremium B966DBD409B87EF577C9BBF3363E9614
 </tr>
 </thead>
 <tbody><tr>
+<td align="center">brew cleanup –prune&#x3D;all -n</td>
+<td align="center">先预览，看看会释放多少空间，以及会删除哪些文件</td>
+</tr>
+<tr>
 <td align="center">brew cleanup –prune&#x3D;all</td>
-<td align="center">清除下载的缓存</td>
+<td align="center">是一个非常激进的缓存清理命令，它会删除Homebrew缓存目录下所有已下载的文件，不管它们有多新brew cleanup只会清理超过120天的旧缓存和旧版本软件包，而加上–prune&#x3D;all参数后，年龄限制被取消了，意味着缓存里的所有文件都会被清掉</td>
 </tr>
 <tr>
 <td align="center">brew –cache</td>
 <td align="center">查看缓存路径</td>
 </tr>
+<tr>
+<td align="center">brew list</td>
+<td align="center">列出所有已安装的软件</td>
+</tr>
+<tr>
+<td align="center">brew list 软件名</td>
+<td align="center">查看该软件安装了哪些文件</td>
+</tr>
+<tr>
+<td align="center">brew info 软件名</td>
+<td align="center">查看软件信息（含安装路径）</td>
+</tr>
+<tr>
+<td align="center">brew –prefix</td>
+<td align="center">Homebrew自身的根目录</td>
+</tr>
+<tr>
+<td align="center">brew –prefix 软件名</td>
+<td align="center">某个软件的具体安装位置</td>
+</tr>
+<tr>
+<td align="center">brew uninstall –cask 软件名</td>
+<td align="center">卸载图形界面应用（cask）</td>
+</tr>
+<tr>
+<td align="center">brew uninstall 软件名</td>
+<td align="center">卸载普通命令行软件（formula）</td>
+</tr>
+<tr>
+<td align="center">brew uninstall –zap 软件名，brew uninstall –cask –zap 软件名</td>
+<td align="center">默认卸载不会删除配置文件，加上<code>--zap</code>可以一并清理同时删除配置文件</td>
+</tr>
+<tr>
+<td align="center">brew uninstall –force 软件名</td>
+<td align="center">如果普通卸载失败（比如有依赖问题）强制卸载</td>
+</tr>
+<tr>
+<td align="center">brew uninstall 软件1 软件2 软件3</td>
+<td align="center">批量卸载</td>
+</tr>
+<tr>
+<td align="center">brew autoremove</td>
+<td align="center">删除不再被依赖的软件。brew cleanup清理的是文件和缓存，而brew autoremove负责卸载那些不再被任何软件依赖的孤儿包。两者结合使用，清理效果最好</td>
+</tr>
+<tr>
+<td align="center">brew cleanup</td>
+<td align="center">标准清理，清理旧版本和120天以上的缓存</td>
+</tr>
+<tr>
+<td align="center">brew cleanup 软件名</td>
+<td align="center">指定清理对象：只清理某个特定的软件包</td>
+</tr>
+<tr>
+<td align="center">brew cleanup -n</td>
+<td align="center">加<code>-n</code>或<code>--dry-run</code>参数，可以只显示将要删除的内容，而不实际执行</td>
+</tr>
+<tr>
+<td align="center">brew cleanup -s</td>
+<td align="center"><code>-s</code> (scrub)会清理得更干净，包括最新版本的下载缓存。但注意，这可能会删除你近期可能需要重新安装的包，导致下次安装时需要重新下载</td>
+</tr>
+<tr>
+<td align="center">brew upgrade</td>
+<td align="center">升级所有软件</td>
+</tr>
+<tr>
+<td align="center">brew outdated</td>
+<td align="center">查看哪些软件需要升级</td>
+</tr>
+<tr>
+<td align="center">brew upgrade 软件名</td>
+<td align="center">升级指定的软件</td>
+</tr>
+<tr>
+<td align="center">brew pin 软件名</td>
+<td align="center">锁定，brew upgrade会跳过它</td>
+</tr>
+<tr>
+<td align="center">brew unpin 软件名</td>
+<td align="center">解锁</td>
+</tr>
+<tr>
+<td align="center">brew update</td>
+<td align="center">拉取Homebrew自身程序以及软件索引的最新信息</td>
+</tr>
+<tr>
+<td align="center">brew –version</td>
+<td align="center">查看Homebrew自身版本信息</td>
+</tr>
+<tr>
+<td align="center">brew config</td>
+<td align="center">查看Homebrew的安装配置和环境信息</td>
+</tr>
+<tr>
+<td align="center">brew tap 用户名&#x2F;仓库名</td>
+<td align="center">添加第三方软件仓库。默认仓库<strong>homebrew&#x2F;core</strong>命令行工具（formula），<strong>homebrew&#x2F;cask</strong>图形界面应用（cask）。有些情况下，为了避免和官方仓库里的同名软件冲突，需要写全名brew install 用户名&#x2F;仓库名&#x2F;软件名</td>
+</tr>
+<tr>
+<td align="center">brew tap</td>
+<td align="center">查看已添加的tap</td>
+</tr>
+<tr>
+<td align="center">brew untap 用户名&#x2F;仓库名</td>
+<td align="center">移除一个tap</td>
+</tr>
 </tbody></table>
-<h3 id="Parallels-Desktop-VMWare-Fusion-Pro"><a href="#Parallels-Desktop-VMWare-Fusion-Pro" class="headerlink" title="Parallels Desktop||VMWare Fusion Pro"></a><a target="_blank" rel="noopener" href="https://www.parallels.cn/products/desktop/">Parallels Desktop</a>||<a target="_blank" rel="noopener" href="https://www.vmware.com/products/desktop-hypervisor.html">VMWare Fusion Pro</a></h3><p><strong>自己构建arm版windows ISO</strong></p>
+<h3 id="Parallels-Desktop-VMWare-Fusion-Pro"><a href="#Parallels-Desktop-VMWare-Fusion-Pro" class="headerlink" title="Parallels Desktop || VMWare Fusion Pro"></a><a target="_blank" rel="noopener" href="https://www.parallels.cn/products/desktop/">Parallels Desktop</a> || <a target="_blank" rel="noopener" href="https://www.vmware.com/products/desktop-hypervisor.html">VMWare Fusion Pro</a></h3><p><strong>自己构建arm版windows ISO</strong></p>
 <ol>
 <li><p>访问<a target="_blank" rel="noopener" href="https://uupdump.net/">uupdump</a>，选择要构建的版本后下载压缩文件</p>
 </li>
@@ -625,17 +712,12 @@ brew <span class="token function">install</span> aria2<span aria-hidden="true" c
 <h3 id="Office"><a href="#Office" class="headerlink" title="Office"></a><a target="_blank" rel="noopener" href="https://macwk.cn/2141.html">Office</a></h3><table>
 <thead>
 <tr>
-<th align="center">&#x2F;_ \</th>
-<th align="center">(T_T)</th>
-<th align="center">X﹏X</th>
+<th align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525134">Microsoft_Word_Installer.pkg</a></th>
+<th align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525135">Microsoft_Excel_Installer.pkg</a></th>
+<th align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525136">Microsoft_PowerPoint_Installer.pkg</a></th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525134">Microsoft_Word_Installer.pkg</a></td>
-<td align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525135">Microsoft_Excel_Installer.pkg</a></td>
-<td align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525136">Microsoft_PowerPoint_Installer.pkg</a></td>
-</tr>
-<tr>
 <td align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=525137">Microsoft_Outlook_Installer.pkg</a></td>
 <td align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=868963">Microsoft_Remote_Desktop_installer.pkg</a></td>
 <td align="center"><a target="_blank" rel="noopener" href="https://go.microsoft.com/fwlink/?linkid=830196">Microsoft_AutoUpdate_Updater.pkg</a></td>
@@ -649,19 +731,13 @@ brew <span class="token function">install</span> aria2<span aria-hidden="true" c
 <h3 id="其他"><a href="#其他" class="headerlink" title="其他"></a>其他</h3><table>
 <thead>
 <tr>
-<th align="center">(●’◡’●)</th>
-<th align="center">(●ˇ∀ˇ●)</th>
-<th align="center">(✿◡‿◡)</th>
-<th align="center">( $ _ $ )</th>
+<th align="center"><a target="_blank" rel="noopener" href="https://macitbetter.com/downloads/">BetterZip</a></th>
+<th align="center"><a target="_blank" rel="noopener" href="https://affinity.serif.com/zh-cn/photo/">Affinity Photo</a></th>
+<th align="center"><a target="_blank" rel="noopener" href="https://google.cn/chrome?standalone=1&platform=mac">ChromeMac</a>、<a target="_blank" rel="noopener" href="https://google.cn/chrome?standalone=1&platform=win64">ChromeWin</a></th>
+<th align="center"><a target="_blank" rel="noopener" href="https://dev.mysql.com/downloads/mysql/">MySQL</a></th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><a target="_blank" rel="noopener" href="https://macitbetter.com/downloads/">BetterZip</a></td>
-<td align="center"><a target="_blank" rel="noopener" href="https://affinity.serif.com/zh-cn/photo/">Affinity Photo</a></td>
-<td align="center"><a target="_blank" rel="noopener" href="https://google.cn/chrome?standalone=1&platform=mac">ChromeMac</a>、<a target="_blank" rel="noopener" href="https://google.cn/chrome?standalone=1&platform=win64">ChromeWin</a></td>
-<td align="center"><a target="_blank" rel="noopener" href="https://dev.mysql.com/downloads/mysql/">MySQL</a></td>
-</tr>
-<tr>
 <td align="center"><a target="_blank" rel="noopener" href="https://www.apple.com.cn/final-cut-pro/">Final Cut Pro</a></td>
 <td align="center"><a target="_blank" rel="noopener" href="https://neatdownloadmanager.com/">NDM</a></td>
 <td align="center"><a target="_blank" rel="noopener" href="https://app-cleaner.com/">App Cleaner &amp; Uninstaller</a></td>
@@ -689,6 +765,12 @@ brew <span class="token function">install</span> aria2<span aria-hidden="true" c
 <td align="center"><a target="_blank" rel="noopener" href="https://www.downie.cn/">Downie 4</a></td>
 <td align="center"><a target="_blank" rel="noopener" href="https://www.better365.cn/apps.html">iShot</a></td>
 <td align="center"><a target="_blank" rel="noopener" href="https://apps.apple.com/cn/app/%E5%8F%B3%E9%94%AE-%E4%B8%93%E4%B8%9A%E7%89%88/id6473515689">右键助手专业版</a></td>
+<td align="center"><a target="_blank" rel="noopener" href="https://www.navicat.com.cn/download/navicat-premium">Navicat</a></td>
+</tr>
+<tr>
+<td align="center"><a target="_blank" rel="noopener" href="https://git-scm.com/download/mac">Git</a></td>
+<td align="center"><a target="_blank" rel="noopener" href="https://www.docker.com/products/docker-desktop/">docker</a></td>
+<td align="center"></td>
 <td align="center"></td>
 </tr>
 </tbody></table>
@@ -733,9 +815,10 @@ defaults <span class="token function">write</span> com.apple.finder AppleShowAll
 <span class="token comment"># Mac隐藏“隐藏文件”命令</span>
 defaults <span class="token function">write</span> com.apple.finder AppleShowAllFiles <span class="token parameter variable">-bool</span> <span class="token boolean">false</span>
 <span class="token comment"># 重启访达进程</span>
-<span class="token comment"># killall Finder</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<span class="token function">killall</span> Finder<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 </blockquote>
 <h2 id="Mac设置环境变量"><a href="#Mac设置环境变量" class="headerlink" title="Mac设置环境变量"></a>Mac设置环境变量</h2><blockquote>
+<p>echo $PATH echo $HOME echo $HISTFILE</p>
 <p>创建<code>~/.bash_profile</code>文件。编辑java环境变量</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">JAVA_HOME</span><span class="token operator">=</span>/Library/Java/JavaVirtualMachines/jdk1.8.0_131.jdk/Contents/Home
 <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PATH</span></span><span class="token operator">=</span><span class="token environment constant">$PATH</span><span class="token builtin class-name">:</span><span class="token variable">$JAVA_HOME</span>/bin
@@ -743,7 +826,7 @@ defaults <span class="token function">write</span> com.apple.finder AppleShowAll
 <span class="token builtin class-name">source</span> ~/.bash_profile<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 </blockquote>
 <blockquote>
-<p>注意：检查mac的shell是zsh还是bash，新系统默认是zsh。zsh读取的配置文件是<code>~/.zshrc</code>，bash读取的配置文件是<code>~/.bash_profile</code>。所以当使用<code>source ~/.bash_profile</code>时退出终端再打开会导致环境变量失效，此时要么在<code>~/.zshrc</code>文件编辑同样的内容后执行<code>source ~/.zshrc</code>，要么在<code>~/.zshrc</code>文件里面添加<code>source ~/.bash_profile</code>内容</p>
+<p>注意：检查mac的shell是zsh还是bash，新系统默认是<strong>zsh</strong>。可以用<code>echo $SHELL</code>确认当前 shell。zsh读取的配置文件是<code>~/.zshrc</code>，bash读取的配置文件是<code>~/.bash_profile</code>。所以当使用<code>source ~/.bash_profile</code>时退出终端再打开会导致环境变量失效，此时要么在<code>~/.zshrc</code>文件编辑同样的内容后执行<code>source ~/.zshrc</code>，要么在<code>~/.zshrc</code>文件里面添加<code>source ~/.bash_profile</code>内容</p>
 </blockquote>
 <h2 id="Mac制作U盘启动盘"><a href="#Mac制作U盘启动盘" class="headerlink" title="Mac制作U盘启动盘"></a>Mac制作U盘启动盘</h2><blockquote>
 <p>注意U盘的格式，Windows启动盘经实验使用fat32无法正常安装，因为fat32单个文件大小不支持4G，制作Windows启动盘的话最好是统一使用NTFS或exFAT（报错”复制Windows安装文件时出错”，具体原因看<a target="_blank" rel="noopener" href="https://twocanoes.com/using-larger-windows-10-isos-with-boot-camp-assistant/">这里</a>）</p>

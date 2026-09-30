@@ -11,39 +11,6 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 
 > `/Applications/Typora.app/Contents/Resources/TypeMark/page-dist/static/js/LicenseIndex.180dd4c7.5dc16d09.chunk.js`这一行代码`e.hasActivated = "true" == e.hasActivated`改为`e.hasActivated = "true" == "true"`保存即可。
 
-### [Navicat](https://www.navicat.com.cn/download/navicat-premium)
-
-> Navicat Premium16脚本重置试用日期，项目地址[点这里](https://gitee.com/ProgHub/unlimited_trial_navicat_premium)，下面为reset_navicat.sh源码
->
-> ```bash
-> #!/bin/bash
-> defaults delete com.navicat.NavicatPremium 91F6C435D172C8163E0689D3DAD3F3E9
-> defaults delete com.navicat.NavicatPremium B966DBD409B87EF577C9BBF3363E9614
-> rm -rf ~/Library/Application\ Support/PremiumSoft\ CyberTech/Navicat\ CC/Navicat\ Premium/
-> ```
->
-
-### [Git](https://git-scm.com/download/mac)
-
-> [Mac安装Git](https://git-scm.com/install/mac)
-> 源码构建：准备Git依赖库autotools、curl、zlib、openssl、expat和libiconv，如果报错缺少环境可以使用`brew install autoconf`安装
-> [起步-安装-Git](https://git-scm.com/book/zh/v2/起步-安装-Git)
->
-> ```bash
-> tar -zxf git-2.8.0.tar.gz
-> cd git-2.8.0
-> make configure
-> ./configure --prefix=/Users/ventura/Downloads/git
-> make
-> make prefix=/Users/ventura/Downloads/git install
-> ```
->
-
-### [CleanMyMac X](https://www.cleanmymac.cn/)
-
-> 清理垃圾时一直让输密码解决方案：
-> `sudo launchctl load -w /Library/LaunchDaemons/com.macpaw.CleanMyMac.Agent.plist`
-
 ### [Command Line Tools](https://developer.apple.com/download/all/)
 
 > 安装：在终端使用`xcode-select --install`命令
@@ -51,16 +18,43 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 
 ### [Homebrew](https://brew.sh/zh-cn/)
 
-> 安装Homebrew需要先安装[CommandLineTools](#Command Line Tools)。通过`brew install`安装软件的路径为`/usr/local/Cellar`然后将下载的可执行二进制程序软连接到`/usr/local/bin`
+> 安装Homebrew需要先安装[CommandLineTools](#Command Line Tools)。
 
-|           命令           |      备注      |
-| :----------------------: | :------------: |
-| brew cleanup --prune=all | 清除下载的缓存 |
-|       brew --cache       |  查看缓存路径  |
+|                             命令                             |                             备注                             |
+| :----------------------------------------------------------: | :----------------------------------------------------------: |
+|                 brew cleanup --prune=all -n                  |        先预览，看看会释放多少空间，以及会删除哪些文件        |
+|                   brew cleanup --prune=all                   | 是一个非常激进的缓存清理命令，它会删除Homebrew缓存目录下所有已下载的文件，不管它们有多新brew cleanup只会清理超过120天的旧缓存和旧版本软件包，而加上--prune=all参数后，年龄限制被取消了，意味着缓存里的所有文件都会被清掉 |
+|                         brew --cache                         |                         查看缓存路径                         |
+|                          brew list                           |                     列出所有已安装的软件                     |
+|                       brew list 软件名                       |                   查看该软件安装了哪些文件                   |
+|                       brew info 软件名                       |                  查看软件信息（含安装路径）                  |
+|                        brew --prefix                         |                     Homebrew自身的根目录                     |
+|                     brew --prefix 软件名                     |                    某个软件的具体安装位置                    |
+|                 brew uninstall --cask 软件名                 |                   卸载图形界面应用（cask）                   |
+|                    brew uninstall 软件名                     |                卸载普通命令行软件（formula）                 |
+| brew uninstall --zap 软件名，brew uninstall --cask --zap 软件名 | 默认卸载不会删除配置文件，加上`--zap`可以一并清理同时删除配置文件 |
+|                brew uninstall --force 软件名                 |          如果普通卸载失败（比如有依赖问题）强制卸载          |
+|               brew uninstall 软件1 软件2 软件3               |                           批量卸载                           |
+|                       brew autoremove                        | 删除不再被依赖的软件。brew cleanup清理的是文件和缓存，而brew autoremove负责卸载那些不再被任何软件依赖的孤儿包。两者结合使用，清理效果最好 |
+|                         brew cleanup                         |            标准清理，清理旧版本和120天以上的缓存             |
+|                     brew cleanup 软件名                      |             指定清理对象：只清理某个特定的软件包             |
+|                       brew cleanup -n                        | 加`-n`或`--dry-run`参数，可以只显示将要删除的内容，而不实际执行 |
+|                       brew cleanup -s                        | `-s` (scrub)会清理得更干净，包括最新版本的下载缓存。但注意，这可能会删除你近期可能需要重新安装的包，导致下次安装时需要重新下载 |
+|                         brew upgrade                         |                         升级所有软件                         |
+|                        brew outdated                         |                     查看哪些软件需要升级                     |
+|                     brew upgrade 软件名                      |                        升级指定的软件                        |
+|                       brew pin 软件名                        |                  锁定，brew upgrade会跳过它                  |
+|                      brew unpin 软件名                       |                             解锁                             |
+|                         brew update                          |          拉取Homebrew自身程序以及软件索引的最新信息          |
+|                        brew --version                        |                   查看Homebrew自身版本信息                   |
+|                         brew config                          |               查看Homebrew的安装配置和环境信息               |
+|                    brew tap 用户名/仓库名                    | 添加第三方软件仓库。默认仓库**homebrew/core**命令行工具（formula），**homebrew/cask**图形界面应用（cask）。有些情况下，为了避免和官方仓库里的同名软件冲突，需要写全名brew install 用户名/仓库名/软件名 |
+|                           brew tap                           |                       查看已添加的tap                        |
+|                   brew untap 用户名/仓库名                   |                         移除一个tap                          |
 
 
 
-### [Parallels Desktop](https://www.parallels.cn/products/desktop/)||[VMWare Fusion Pro](https://www.vmware.com/products/desktop-hypervisor.html)
+### [Parallels Desktop](https://www.parallels.cn/products/desktop/) || [VMWare Fusion Pro](https://www.vmware.com/products/desktop-hypervisor.html)
 
 **自己构建arm版windows ISO**
 
@@ -116,23 +110,22 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 
 ### [Office](https://macwk.cn/2141.html)
 
-|                             /_ \                             |                            (T_T)                             |                             X﹏X                             |
-| :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 | [Microsoft_Word_Installer.pkg](https://go.microsoft.com/fwlink/?linkid=525134) | [Microsoft_Excel_Installer.pkg](https://go.microsoft.com/fwlink/?linkid=525135) | [Microsoft_PowerPoint_Installer.pkg](https://go.microsoft.com/fwlink/?linkid=525136) |
+| :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 | [Microsoft_Outlook_Installer.pkg](https://go.microsoft.com/fwlink/?linkid=525137) | [Microsoft_Remote_Desktop_installer.pkg](https://go.microsoft.com/fwlink/?linkid=868963) | [Microsoft_AutoUpdate_Updater.pkg](https://go.microsoft.com/fwlink/?linkid=830196) |
 | [Microsoft_Office_License_Removal.pkg](https://go.microsoft.com/fwlink/?linkid=849815) | [Microsoft 365 and Office.pkg](https://go.microsoft.com/fwlink/?linkid=525133) | [Microsoft 365 and Office_BusinessPro.pkg](https://go.microsoft.com/fwlink/?linkid=2009112) |
 
 
 ### 其他
 
-|                           (●'◡'●)                           |                           (●ˇ∀ˇ●)                            |                            (✿◡‿◡)                            |                          ( $ _ $ )                           |
-| :---------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 |       [BetterZip](https://macitbetter.com/downloads/)       |  [Affinity Photo](https://affinity.serif.com/zh-cn/photo/)   | [ChromeMac](https://google.cn/chrome?standalone=1&platform=mac)、[ChromeWin](https://google.cn/chrome?standalone=1&platform=win64) |       [MySQL](https://dev.mysql.com/downloads/mysql/)        |
+| :---------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 |  [Final Cut Pro](https://www.apple.com.cn/final-cut-pro/)   |            [NDM](https://neatdownloadmanager.com)            |    [App Cleaner & Uninstaller](https://app-cleaner.com/)     |          [NodeJS](https://nodejs.org/en/download/)           |
 | [Java](https://www.oracle.com/java/technologies/downloads/) |      [Python](https://www.python.org/downloads/macos/)       |      [VS Code](https://code.visualstudio.com/Download)       |     [Sublime Text](https://www.sublimetext.com/download)     |
 |      [Intellij IDEA](https://www.jetbrains.com/idea/)       | [微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html) |       [PDF Reader Pro](https://www.pdfreaderpro.com/)        |                   [IINA](https://iina.io/)                   |
 |                [Fliqlo](https://fliqlo.com/)                |    [Mac EveryThing](https://tool.atomtech.top/index.html)    | [android-file-transfer](https://formulae.brew.sh/cask/android-file-transfer) | [Permute 3](https://apps.apple.com/cn/app/permute-3/id1444998321) |
-|             [Downie 4](https://www.downie.cn/)              |         [iShot](https://www.better365.cn/apps.html)          | [右键助手专业版](https://apps.apple.com/cn/app/%E5%8F%B3%E9%94%AE-%E4%B8%93%E4%B8%9A%E7%89%88/id6473515689) |                                                              |
+|             [Downie 4](https://www.downie.cn/)              |         [iShot](https://www.better365.cn/apps.html)          | [右键助手专业版](https://apps.apple.com/cn/app/%E5%8F%B3%E9%94%AE-%E4%B8%93%E4%B8%9A%E7%89%88/id6473515689) | [Navicat](https://www.navicat.com.cn/download/navicat-premium) |
+|           [Git](https://git-scm.com/download/mac)           |  [docker](https://www.docker.com/products/docker-desktop/)   |                                                              |                                                              |
 
 
 ## Mac安装软件
@@ -187,21 +180,23 @@ img: https://picx.zhimg.com/70/v2-2f28f965ea1e7a2cd668d5a7f6d38fbb_1440w.avis
 > # Mac隐藏“隐藏文件”命令
 > defaults write com.apple.finder AppleShowAllFiles -bool false
 > # 重启访达进程
-> # killall Finder
+> killall Finder
 > ```
 
 ## Mac设置环境变量
 
-> 创建`~/.bash_profile`文件。编辑java环境变量
->
-> ```bash
+> echo $PATH echo $HOME echo $HISTFILE
+> 
+>创建`~/.bash_profile`文件。编辑java环境变量
+> 
+>```bash
 > export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_131.jdk/Contents/Home
 > export PATH=$PATH:$JAVA_HOME/bin
 > # 终端执行命令使环境变量生效
 > source ~/.bash_profile
 > ```
 
-> 注意：检查mac的shell是zsh还是bash，新系统默认是zsh。zsh读取的配置文件是`~/.zshrc`，bash读取的配置文件是`~/.bash_profile`。所以当使用`source ~/.bash_profile`时退出终端再打开会导致环境变量失效，此时要么在`~/.zshrc`文件编辑同样的内容后执行`source ~/.zshrc`，要么在`~/.zshrc`文件里面添加`source ~/.bash_profile`内容
+> 注意：检查mac的shell是zsh还是bash，新系统默认是**zsh**。可以用`echo $SHELL`确认当前 shell。zsh读取的配置文件是`~/.zshrc`，bash读取的配置文件是`~/.bash_profile`。所以当使用`source ~/.bash_profile`时退出终端再打开会导致环境变量失效，此时要么在`~/.zshrc`文件编辑同样的内容后执行`source ~/.zshrc`，要么在`~/.zshrc`文件里面添加`source ~/.bash_profile`内容
 
 ## Mac制作U盘启动盘
 

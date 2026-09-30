@@ -1096,6 +1096,27 @@ claude mcp <span class="token function">add</span> wheel-hub <span class="token 
   <span class="token punctuation">&#125;</span>
 <span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
+<h1 id="Codex"><a href="#Codex" class="headerlink" title="Codex"></a>Codex</h1><h2 id="添加MCP"><a href="#添加MCP" class="headerlink" title="添加MCP"></a>添加MCP</h2><pre class="line-numbers language-toml" data-language="toml"><code class="language-toml"><span class="token punctuation">[</span><span class="token table class-name">mcp_servers.mysql</span><span class="token punctuation">]</span>
+<span class="token key property">command</span> <span class="token punctuation">=</span> <span class="token string">"npx"</span>
+<span class="token key property">args</span> <span class="token punctuation">=</span> <span class="token punctuation">[</span>
+  <span class="token string">"-y"</span><span class="token punctuation">,</span>
+  <span class="token string">"@imrieul/mysql-mcp-server"</span><span class="token punctuation">,</span>
+  <span class="token string">"mysql://user:password@localhost:3306/your_database"</span>
+<span class="token punctuation">]</span>
+
+<span class="token punctuation">[</span><span class="token table class-name">mcp_servers.github</span><span class="token punctuation">]</span>
+<span class="token key property">url</span> <span class="token punctuation">=</span> <span class="token string">"https://api.githubcopilot.com/mcp/"</span>
+<span class="token comment"># 环境变量的值</span>
+<span class="token key property">bearer_token_env_var</span> <span class="token punctuation">=</span> <span class="token string">"GITHUB_PAT_TOKEN"</span> 
+<span class="token comment"># 或者</span>
+<span class="token punctuation">[</span><span class="token table class-name">mcp_servers.github.http_headers</span><span class="token punctuation">]</span>
+<span class="token key property">Authorization</span> <span class="token punctuation">=</span> <span class="token string">"Bearer xxx(token)"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<h2 id="安装Skill"><a href="#安装Skill" class="headerlink" title="安装Skill"></a>安装Skill</h2><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 默认安装到项目，加-g装到全局 项目级路径是 .agents/skills/，全局路径是 ~/.codex/skills/</span>
+npx skills <span class="token function">add</span> <span class="token operator">&lt;</span>source<span class="token operator">></span>
+<span class="token comment"># -a, --agent参数就是用来“Target specific agents”的。所以，如果你担心它误装到别的工具里，加上-a参数是最直接的办法。</span>
+npx skills <span class="token function">add</span> jkc66/custom-icons-skill <span class="token parameter variable">-a</span> codex <span class="token punctuation">(</span>安装Claude Code的话就是-a claude-code<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
 
                 
             </div>
@@ -1350,11 +1371,11 @@ claude mcp <span class="token function">add</span> wheel-hub <span class="token 
                 <div class="card-content article-content">
                     <div class="summary block-with-text">
                         
-                            宏宏（Macro）是C语言中的一种预处理指令，简单说就是**”代码的自动替换工具”**。用最直白的话讲：
+                            宏宏（Macro）是C语言中的一种预处理指令，简单说就是代码的自动替换工具。用最直白的话讲：
 
 宏就是给一段代码起个名字，编译前把名字替换成对应的代码。
 
-宏的本质：编译前的”查找替换”宏是在编译之前（预处理阶段）由预处理器处理
+宏的本质：编译前的”查找替换”宏是在编译之前（预处理阶段）由预处理器处理的。它不参与
                         
 
                     </div>

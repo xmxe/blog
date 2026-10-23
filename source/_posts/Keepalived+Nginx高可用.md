@@ -258,3 +258,4 @@ ps：/etc/rc.d/rc.local是随着系统开机执行命令或脚本，但是系统
 
 | [Nginx挂了怎么办？怎么实现高可用？](https://mp.weixin.qq.com/s/lx0dT7bqd3mcIJCS83RdVg) | [Nginx+keepalived实现高可用+防盗链+动静分离，写得太好了！](https://mp.weixin.qq.com/s/Re1CfTaw-NM0IsymRv2JwA) |      |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
+|                                                              |                                                              |      |

@@ -613,19 +613,15 @@ location /api {
 
 ## root和alias区别
 
-|        指令        |            作用            |  访问`/static/css/a.css`实际读取  |
-| :----------------: | :------------------------: | :-------------------------------: |
-|  `root /var/www;`  |     **root路径 + URI**     |     /var/www/static/css/a.css     |
-| `alias /var/www/;` | **替换location匹配的部分** | /var/www/css/a.css（去掉/static） |
-
----
+|       指令       |            作用            |  访问`/static/css/a.css`实际读取  |
+| :--------------: | :------------------------: | :-------------------------------: |
+|  root /var/www;  |     **root路径 + URI**     |     /var/www/static/css/a.css     |
+| alias /var/www/; | **替换location匹配的部分** | /var/www/css/a.css（去掉/static） |
 
 **关键区别：**
 
 - **root**：把完整URI拼在 root 后面
 - **alias**：用指定路径替换掉location匹配的那段
-
----
 
 **示例：**
 ```nginx
@@ -637,8 +633,6 @@ location /static/ {
     alias /var/www/;    # 访问 /static/a.css → /var/www/a.css
 }
 ```
-
----
 
 **一句话：root追加，alias替换。** alias必须配合location使用，且路径末尾的/ 要特别注意保持一致。
 

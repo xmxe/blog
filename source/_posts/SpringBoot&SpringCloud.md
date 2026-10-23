@@ -8,12 +8,17 @@ img: https://picx.zhimg.com/70/v2-ba4a778fbecaa7d0169b8c379cf1f392_1440w.avis
 ## springboot-actuator
 
 | [SpringBoot监控神器-Actuator保姆级教程](https://mp.weixin.qq.com/s/5YR7NJRjFpuZraAzu3qXlg) | [手把手教你实现SpringBoot的监控！](https://mp.weixin.qq.com/s/Bs5Pp5oM-uQQPpfvUpzyQQ) | [Spring Cloud应用的优雅下线与灰度发布](https://mp.weixin.qq.com/s/m2n-MvFpjPx7H6BE6_rU9g) |
-| :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+|                                                              |                                                              |                                                              |
+
+
+
 
 ## springboot-admin
 
 | [Spring Boot Admin横空出世！](https://mp.weixin.qq.com/s/r-W-gh_0hw2FzRaEzcUvNA) | [Spring Boot Admin服务监控利器](https://mp.weixin.qq.com/s/J9yYprryj1ukKLHAemhdhw) |      |
-| :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ---- |
+|                                                              |                                                              |      |
 
 ## springboot-aop
 
@@ -57,7 +62,8 @@ img: https://picx.zhimg.com/70/v2-ba4a778fbecaa7d0169b8c379cf1f392_1440w.avis
 **druid**
 
 | [Spring Boot如何统计、监控SQL运行情况？](https://mp.weixin.qq.com/s/AJyM0DyZNczgGcXepotnjA) | [使用druid进行数据库加密](https://mp.weixin.qq.com/s/rmGAlano4LZToATCoevdxw) |      |
-| :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
+| ------------------------------------------------------------ | ------------------------------------------------------------ | ---- |
+|                                                              |                                                              |      |
 
 **优化**
 
@@ -76,7 +82,7 @@ img: https://picx.zhimg.com/70/v2-ba4a778fbecaa7d0169b8c379cf1f392_1440w.avis
 
 | [巧妙利用SpringBoot应用责任连模式,让编程事半功倍](https://mp.weixin.qq.com/s/IeEOA8p-9P6rQHJ2Z2wlqQ) | [SpringBoot使用装饰器模式](https://mp.weixin.qq.com/s/rjgk96CdAdOTtZwUmu0s4w) |      |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
-
+|                                                              |                                                              |      |
 **业务**
 
 | [Spring Boot实现抽奖大转盘](https://mp.weixin.qq.com/s/tAevzEUPINE02CYdu_P15Q) | [Spring Boot接入支付宝完整流程实战](https://mp.weixin.qq.com/s/1LTHXVqzvPkoRAwqLnvtYQ) | [用了6年的Spring Boot项目部署方案！打包+Shell脚本部署详解，稳的一批!](https://mp.weixin.qq.com/s/XbTuLy6Auf1aMiyva2P8Kw) |
@@ -102,7 +108,7 @@ img: https://picx.zhimg.com/70/v2-ba4a778fbecaa7d0169b8c379cf1f392_1440w.avis
 
 | [Thymeleaf快速入门](https://mp.weixin.qq.com/s/aotHeEvGl3usy5BkBBwrFA) | [细品Spring Boot+Thymeleaf，还有这么多好玩的细节！](https://mp.weixin.qq.com/s/Uvv1q3iQn2IwAB1crHWS1g) |      |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
-
+|                                                              |                                                              |      |
 **Spring-Boot-Devtools**
 
 > Spring Boot应用支持热部署，无需手动重启Spring Boot应用,spring-boot-devtools是一个为开发者服务的一个模块，其中最重要的功能就是修改代码后自动启动springboot服务，速度比手动停止后再启动要快，节省出来的并不是手工操作的时间，具体原理主要是使用了两个ClassLoader，一个Classloader加载不会改变的类（第三方Jar包），另一个ClassLoader加载会更改的类，称为restart ClassLoader,这样在有代码更改的时候，原来的restartClassLoader被丢弃，重新创建一个restartClassLoader，由于需要加载的类相比较少，所以实现了较快的重启时间
@@ -127,12 +133,12 @@ img: https://picx.zhimg.com/70/v2-ba4a778fbecaa7d0169b8c379cf1f392_1440w.avis
 
 | [freemarker语法](https://www.cnblogs.com/linjiqin/p/3388298.html) | [poi-tl文档](http://deepoove.com/poi-tl/) |      |
 | :----------------------------------------------------------: | :---------------------------------------: | :--: |
-
+|                                                              |                                           |      |
 ## springboot-i18n
 
 | [一探究竟：深度解析Java国际化底层类ResourceBundle](https://mp.weixin.qq.com/s/yDCk6I0Qnycw2JYP4UWd8g) | [Spring Boot国际化踩坑指南](https://mp.weixin.qq.com/s/aNZg2zW8mz5Kr7Nh4Sri3w) |      |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
-
+|                                                              |                                                              |      |
 ## springboot-jasypt
 
 | [两种方式，实现SpringBoot中数据库密码加密](https://mp.weixin.qq.com/s/bNGjVDdGRT2Jj0W5tZzsUQ) | [Spring Boot保护敏感配置的4种方法](https://blog.csdn.net/youanyyou/article/details/123492090) | [Spring Boot加密配置中的敏感信息](https://mp.weixin.qq.com/s/t5wlql3kBPlsnhdJPvxeOQ) |
@@ -273,9 +279,7 @@ value.serializer = org.apache.kafka.common.serialization.StringSerializer
 
 | [Spring Kafka之@KafkaListener单条或批量处理消息](https://mp.weixin.qq.com/s/MuXC-nYceLOsBo76z0KvyA) | [SpringBoot整合Kafka实现千万级数据异步处理，实战介绍！](https://mp.weixin.qq.com/s/3mwx_DCK8ExwANepk8ysng) |      |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :--: |
-
-
-
+|                                                              |                                                              |      |
 ## springboot-lifecycle
 
 ### Aware接口
@@ -893,7 +897,7 @@ com.spring4all.swagger.SwaggerAutoConfiguration
 
 | [项目终于用上了Spring状态机，非常优雅！](https://mp.weixin.qq.com/s/bmnCxzwZRqHbAhdEWAHe8A) | [mybatis-plus文档](https://baomidou.com/pages/24112f/) | [mybatis-plus-samples](https://gitee.com/baomidou/mybatis-plus-samples) |
 | :----------------------------------------------------------: | :----------------------------------------------------: | :----------------------------------------------------------: |
-
+|                                                              |                                                        |                                                              |
 ## springboot-upload
 
 | [Spring Boot项目超大文件上传时，如何实现秒传？](https://mp.weixin.qq.com/s/4DZnu3WKRIxwLRObpcazyw) | [大文件上传下载实现思路，分片、断点续传代码实现](https://mp.weixin.qq.com/s/OSX7ya8oZmGPGXrWZ7kMeQ) | [Spring Boot多线程异步上传图片、处理水印、缩略图](https://mp.weixin.qq.com/s/wshoAM5FuTHoecroapiAew) |
@@ -1154,7 +1158,7 @@ config server集成spring-cloud-starter-bus-kafka和spring-boot-starter-actuator
 
 | [Consul下载](https://www.consul.io/downloads) | [Consul文档](https://www.consul.io/docs) | [Consul Github](https://github.com/hashicorp/consul) |
 | :-------------------------------------------: | :--------------------------------------: | :--------------------------------------------------: |
-
+|                                               |                                          |                                                      |
 ## springcloud-gateway
 
 **微服务为什么要使用网关**
@@ -1186,17 +1190,17 @@ config server集成spring-cloud-starter-bus-kafka和spring-boot-starter-actuator
 
 | [Feign调用常见问题避坑指南！](https://mp.weixin.qq.com/s/B0wh-3GNUDotJ_OscivYxA) |      |      |
 | :----------------------------------------------------------: | :--: | :--: |
-
+|                                                              |      |      |
 ## springcloud-shenyu
 
 | [GitHub ShenYu](https://github.com/apache/shenyu) | [Apache ShenYu文档](https://shenyu.apache.org/zh/docs/) | [ShenYu Admin\BootStrap二进制包下载地址(不使用源码启动的话直接下载包启动)](https://archive.apache.org/dist/incubator/shenyu/) |
 | :-----------------------------------------------: | :-----------------------------------------------------: | :----------------------------------------------------------: |
-
+|                                                   |                                                         |                                                              |
 ## springcloud-tencent
 
 | [北极星官网](https://polarismesh.cn/) | [北极星下载地址](https://github.com/polarismesh/polaris/releases) |      |
 | :-----------------------------------: | :----------------------------------------------------------: | :--: |
-
+|                                       |                                                              |      |
 ## SpringCloud
 
 | [Spring Cloud与Spring Boot版本对比](https://start.spring.io/actuator/info) | [Spring Cloud Alibaba版本说明](https://github.com/alibaba/spring-cloud-alibaba/wiki/%E7%89%88%E6%9C%AC%E8%AF%B4%E6%98%8E) | [Spring Cloud Tencent版本管理](https://github.com/Tencent/spring-cloud-tencent/wiki/Spring-Cloud-Tencent-%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86) |

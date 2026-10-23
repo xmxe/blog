@@ -722,10 +722,7 @@ start slave; #开启Slave
 
 | [MySQL5.6数据库主从（Master/Slave）同步安装与配置详解](https://blog.csdn.net/xlgen157387/article/details/51331244/) | [说说MySQL主从复制原理？](https://mp.weixin.qq.com/s/CNu4uVZrpAkDt5UCIlCBSA) | [如何处理MySQL主从延迟？](https://mp.weixin.qq.com/s/YKhnF1g9BB3JhJq7fjHO-Q) |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
-
-
----
-
+|                                                              |                                                              |                                                              |
 一、实验目标
 搭建两台MySQL服务器，一台作为主服务器，一台作为从服务器，主服务器进行写操作，从服务器进行读操作。
 
@@ -1036,3 +1033,4 @@ mysql> select * from performance_schema.replication_group_members;
 
 | [一文教你在CentOS7下安装MySQL及搭建主从复制](https://mp.weixin.qq.com/s?__biz=MzkzODE3OTI0Ng==&mid=2247491190&idx=1&sn=6e6ed61a51e2f214d19e304038bde8b4&source=41#wechat_redirect) | [手把手教大家搭建MySQL主从复制](https://mp.weixin.qq.com/s/R89aCCFvCvudLp6FUn2JjQ) | [Linux系统安装MySQL8.0版本详细教程](https://blog.csdn.net/cst522445906/article/details/129165658) |
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
+|                                                              |                                                              |                                                              |

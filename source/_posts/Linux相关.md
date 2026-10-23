@@ -38,7 +38,6 @@ nohup java -jar myapp.jar > app_output.log 2>&1 &
 nohup command > custom.log 2>&1 &
 # 标准输出和错误输出到不同文件
 nohup command > output.log 2> error.log &
-
 ```
 
 ### 配置环境变量

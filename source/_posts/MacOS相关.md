@@ -195,6 +195,7 @@ killall Finder
 ## Mac安装编程软件并设置环境变量
 
 > 注意：检查mac的shell是zsh还是bash，新系统默认是**zsh**。可以用`echo $SHELL`确认当前 shell。zsh读取的配置文件是`~/.zshrc`，bash读取的配置文件是`~/.bash_profile`。所以当使用`source ~/.bash_profile`时退出终端再打开会导致环境变量失效，此时要么在`~/.zshrc`文件编辑同样的内容后执行`source ~/.zshrc`，要么在`~/.zshrc`文件里面添加`source ~/.bash_profile`内容
+> 默认PATH: /usr/local/bin、/usr/bin、/bin、/usr/sbin、/sbin
 
 ### [Java](https://www.oracle.com/java/technologies/downloads/)
 
@@ -220,11 +221,12 @@ source ~/.zshrc
 # 从Oracle官网下载JDK的.dmg安装包（macOS通常为Apple Silicon芯片，选择aarch64版本）。双击打开后运行其中的.pkg文件，按提示完成安装。JDK会被安装到/Library/Java/JavaVirtualMachines/目录下。
 # 配置环境变量：打开终端，编辑~/.zshrc 文件，加入以下内容。
 export JAVA_HOME=$(/usr/libexec/java_home)
+# 手动指定目录
 # export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_131.jdk/Contents/Home
 export PATH="$JAVA_HOME/bin:$PATH"
 # 保存后运行source ~/.zshrc使其生效
 
-# 这里使用macOS自带的java_home工具来动态定位Java路径，/usr/libexec/java_home是macOS系统自带的一个命令行工具，它的核心作用是动态查找并返回当前系统中已安装的Java（JDK/JRE）的“家目录”路径。可以避免因版本更新而手动修改 当运行/usr/libexec/java_home 时，它会扫描系统（主要是/Library/Java/JavaVirtualMachines/目录），找到最合适的Java版本，并把它的路径打印出来。这个路径通常就是你要设置给JAVA_HOME环境变量的值。
+# 这里使用macOS自带的java_home工具来动态定位Java路径，/usr/libexec/java_home是macOS系统自带的一个命令行工具，它的核心作用是动态查找并返回当前系统中已安装的Java（JDK/JRE）的“家目录”路径。可以避免因版本更新而手动修改.当运行/usr/libexec/java_home 时，它会扫描系统（主要是/Library/Java/JavaVirtualMachines/目录），找到最合适的Java版本，并把它的路径打印出来。这个路径通常就是你要设置给JAVA_HOME环境变量的值。
 # 列出所有已安装的Java
 /usr/libexec/java_home -V
 #获取指定版本的路径
@@ -236,13 +238,6 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 17)
 ### [Python](https://www.python.org/downloads/macos/)
 
 ```shell
-# 官网下载
-# 访问Python官网，进入Downloads->macOS页面。下载最新的安装包,双击下载的.pkg文件。安装过程需要输入管理员密码，因为Python会安装给电脑上的所有用户使用。
-# 关键后续步骤：安装证书。安装完成后，打开“应用程序”文件夹，进入Python 3.x文件夹，双击运行Install Certificates.command。这会打开一个终端窗口，自动下载并配置SSL根证书。看到Successfully installed certifi字样就说明完成了，之后关闭窗口即可。双击运行Install Certificates.command的目的是为了确保跨平台的一致性，自带了一套独立的OpenSSL和证书验证机制，默认不信任macOS系统钥匙串里的根证书。如果不运行这个脚本，Python在发起HTTPS请求（比如用pip安装包或爬取网页）时，就会因为找不到可信的根证书而报错 CERTIFICATE_VERIFY_FAILED。安装程序会将Python的框架位置添加到你的shell路径中，并且在/usr/local/bin/下创建指向Python可执行文件的符号链接。因为/usr/local/bin通常已经在你的PATH里，所以安装后直接在终端输入python3一般就能用。不用特殊设置环境变量,如果需要：
-nono ~/.zshrc
-export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
-source ~/.zshrc
-
 # Homebrew
 # Homebrew安装的Python是“外部管理”的，不能直接用pip install往全局环境里装包，必须配合虚拟环境使用。
 # 安装当前默认版本
@@ -256,6 +251,11 @@ which python3
 echo 'export PATH="/opt/homebrew/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 # 当运行brew install python时，Homebrew会自动将python3和pip3安装到其管理的bin目录，而这个目录默认已在你的PATH环境变量中。安装后，直接在终端输入python3 --version就能验证。如果正常返回版本号，说明一切就绪，无需配置环境变量和手动干预
+# Homebrew默认只提供python3和pip3。如果你习惯敲python或pip，Homebrew把它们放在了一个单独的libexec/bin目录里，需要手动加入PATH才能用
+export PATH="$(brew --prefix python)/libexec/bin:$PATH"
+source ~/.zshrc
+# 输入which python，如果显示的路径指向/opt/homebrew/...或/usr/local/...（Intel），就说明配置成功了,就可以使用python命令代替python3了,$(brew --prefix python)/libexec/bin目录下的python和python3，最终指向的是同一个Python3解释器。
+
 # Homebrew遵循PEP 668规范，把它的Python标记为“外部管理环境”。这意味着你不能直接运行pip install往Homebrew的全局Python里装包，否则会报externally-managed-environment错误。
 # 在项目目录下使用虚拟环境
 python3 -m venv .venv
@@ -264,8 +264,29 @@ source .venv/bin/activate
 pip install 包名
 # 退出
 deactivate
-# Homebrew默认只提供python3和pip3。如果你习惯敲python或pip，Homebrew把它们放在了一个单独的libexec/bin目录里，需要手动加入PATH才能用
-export PATH="$(brew --prefix python)/libexec/bin:$PATH"
+
+# venv-proxy
+# Claude Code这类AI编程助手在执行Shell命令时，通常不会去执行source .venv/bin/activate这种需要交互式Shell（TTY）的激活脚本。即使你在CLAUDE.md里写明了规则，它也很容易忽略，直接调用全局的pip。使用venv-proxy解决AI编码助手忽略虚拟环境的问题。它的原理是在你的PATH最前面放置轻量的python和pip垫片（shim）。当Claude Code执行pip install时，垫片会从当前目录向上查找最近的.venv文件夹，并自动把命令转交给虚拟环境里的解释器执行。如果没找到.venv，才会回退到系统Python。venv-proxy把这个逻辑从“靠AI自觉”变成了“靠系统强制”。因为Claude Code只要调用pip这个命令名，就必然经过垫片，没有绕过去的办法.仅限Linux/macOS：目前不支持Windows。依赖PATH设置：安装后必须确保~/.local/bin在PATH的最前面。如果你不确定是否生效，可以运行venv-proxy status或venv-proxy doctor来诊断。项目结构要求：它认的是文件夹名为.venv的虚拟环境。如果叫别的名字（比如.myenv），它就找不到了。安装后在项目根目录下运行一次venv-proxy status，确认它指向了正确的虚拟环境路径，就可以放心让Claude Code去干活了
+pip install venv-proxy # 可以在虚拟环境中安装
+venv-proxy install # 这一步会在你的PATH环境变量最前面，为python、python3、pip、pip3这几个命令创建轻量的代理脚本。(做好先看下有没有同名文件)
+export PATH="$HOME/.local/bin:$PATH" # 确保PATH生效（通常需要把~/.local/bin加到PATH最前面）
+venv-proxy uninstall # 卸载（撤销机制）
+
+# 还有一个方案(不推荐): uv + pip-uv。uv pip install会自动发现并使用当前目录（或最近父目录）下名为.venv的虚拟环境。只要你的虚拟环境文件夹叫.venv，并且就在项目根目录下，直接运行uv pip install 包名即可，无需source .venv/bin/activate
+brew install uv
+# pip-uv必须安装在你希望被“劫持”的那个虚拟环境里。它会在这个环境的bin目录下放一个同名的pip可执行文件，覆盖掉原来的pip，从而把后续的pip install重定向到uv pip install。
+python3 -m venv .venv
+source .venv/bin/activate
+uv pip install pip-uv
+# pip-uv的作用范围仅限于你安装它的那个虚拟环境。如果你新建了另一个.venv，需要在那个新环境里重新执行uv pip install pip-uv，它才会生效。这不是一个全局的Shell别名，而是针对单个虚拟环境的替换。
+
+# 官网下载
+# 访问Python官网，进入Downloads->macOS页面。下载最新的安装包,双击下载的.pkg文件。安装过程需要输入管理员密码，因为Python会安装给电脑上的所有用户使用。
+# 关键后续步骤：安装证书。安装完成后，打开“应用程序”文件夹，进入Python 3.x文件夹，双击运行Install Certificates.command。这会打开一个终端窗口，自动下载并配置SSL根证书。看到Successfully installed certifi字样就说明完成了，之后关闭窗口即可。双击运行Install Certificates.command的目的是为了确保跨平台的一致性，自带了一套独立的OpenSSL和证书验证机制，默认不信任macOS系统钥匙串里的根证书。如果不运行这个脚本，Python在发起HTTPS请求（比如用pip安装包或爬取网页）时，就会因为找不到可信的根证书而报错 CERTIFICATE_VERIFY_FAILED。
+# 安装程序会将Python的框架位置添加到你的shell路径中，并且在/usr/local/bin/下创建指向Python可执行文件的符号链接。因为/usr/local/bin通常已经在你的PATH里，所以安装后直接在终端输入python3一般就能用。不用特殊设置环境变量,如果需要：
+nono ~/.zshrc
+export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
+source ~/.zshrc
 ```
 
 ### [Node](https://nodejs.org/en/download/)
@@ -275,9 +296,8 @@ export PATH="$(brew --prefix python)/libexec/bin:$PATH"
 brew install node
 node -v
 npm -v
-# Homebrew在安装Node.js时，会自动将其可执行文件链接到Homebrew的默认bin目录。只要你的终端配置正确，安装后直接就能使用node和 npm命令。无需添加环境变量。npm的全局前缀（prefix）通常就是Homebrew的安装目录,因此，全局安装的命令可以直接调用。
-npm prefix -g
-# 这会输出一个路径（如/opt/homebrew或/usr/local）。全局命令实际位于该路径下的bin目录中
+# Homebrew在安装Node.js时，会自动将其可执行文件链接到Homebrew的默认bin目录。只要你的终端配置正确，安装后直接就能使用node和 npm命令,无需添加环境变量。npm的全局前缀（prefix）通常就是Homebrew的安装目录,因此，全局安装的命令可以直接调用。
+npm prefix -g # 这会输出一个路径（如/opt/homebrew或/usr/local）。全局命令实际位于该路径下的bin目录中.还会将包的可执行文件链接到{prefix}/bin目录下 所以可以直接执行全局安装的包命令.npm install -g全局安装的包通常位于/opt/homebrew/lib/node_modules（Apple Silicon Mac）或/usr/local/lib/node_modules（Intel Mac）
 # 如果通过brew install node@18这类方式安装了特定版本的Node.js，Homebrew默认不会自动链接它，导致npm也可能无法直接使用。这种情况需要按照安装结束后的提示，手动执行brew link --force node@18或将对应版本的bin目录加入PATH。对于默认的brew install node，通常没有这个问题。
 
 # 官网
@@ -302,7 +322,6 @@ brew services stop mysql     # 停止服务，并取消开机自启
 brew services restart mysql  # 重启服务
 brew services list           # 查看所有服务状态
 # 如果只想临时启动、不想开机自启，可以直接运行mysql.server start（Homebrew安装的MySQL自带这个脚本），这样不会注册 launchd。
-
 # 强烈建议运行安全脚本，设置root密码并移除不安全默认项
 mysql_secure_installation
 mysql -u root -p

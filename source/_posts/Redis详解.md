@@ -5,6 +5,8 @@ img: https://pic1.zhimg.com/v2-3ec9f9b98b4c3596e09b40d143410f0e_1440w.jpg
 
 ---
 
+> [下载地址](https://download.redis.io/releases/)
+
 ## 3种常用的缓存读写策略详解
 
 ### Cache Aside Pattern（旁路缓存模式）

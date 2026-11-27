@@ -533,7 +533,10 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <h2 id="3种常用的缓存读写策略详解"><a href="#3种常用的缓存读写策略详解" class="headerlink" title="3种常用的缓存读写策略详解"></a>3种常用的缓存读写策略详解</h2><h3 id="Cache-Aside-Pattern（旁路缓存模式）"><a href="#Cache-Aside-Pattern（旁路缓存模式）" class="headerlink" title="Cache Aside Pattern（旁路缓存模式）"></a>Cache Aside Pattern（旁路缓存模式）</h3><p>Cache Aside Pattern是我们平时使用比较多的一个缓存读写模式，比较适合读请求比较多的场景。Cache Aside Pattern中服务端需要同时维系db和cache，并且是以db的结果为准。下面我们来看一下这个策略模式下的缓存读写步骤。</p>
+                <blockquote>
+<p><a target="_blank" rel="noopener" href="https://download.redis.io/releases/">下载地址</a></p>
+</blockquote>
+<h2 id="3种常用的缓存读写策略详解"><a href="#3种常用的缓存读写策略详解" class="headerlink" title="3种常用的缓存读写策略详解"></a>3种常用的缓存读写策略详解</h2><h3 id="Cache-Aside-Pattern（旁路缓存模式）"><a href="#Cache-Aside-Pattern（旁路缓存模式）" class="headerlink" title="Cache Aside Pattern（旁路缓存模式）"></a>Cache Aside Pattern（旁路缓存模式）</h3><p>Cache Aside Pattern是我们平时使用比较多的一个缓存读写模式，比较适合读请求比较多的场景。Cache Aside Pattern中服务端需要同时维系db和cache，并且是以db的结果为准。下面我们来看一下这个策略模式下的缓存读写步骤。</p>
 <p><strong>写</strong>：</p>
 <ul>
 <li>先更新db</li>

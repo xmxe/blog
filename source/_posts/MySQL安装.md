@@ -235,7 +235,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY '密码' WITH GRANT OPTI
 GRANT ALL PRIVILEGES ON *.* TO 'myuser'@'192.168.1.3' IDENTIFIED BY 'mypassword' WITH GRANT OPTION;
 ```
 
-#### 8.创建用户
+#### 8.创建用户&授权
 
 ```sql
 -- 仅允许从本机登录（最安全）

@@ -694,6 +694,148 @@ yum list docker-ce <span class="token parameter variable">--showduplicates</span
 <p>(10) 查看Docker版本</p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> <span class="token parameter variable">-v</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
+<h3 id="WSL安装"><a href="#WSL安装" class="headerlink" title="WSL安装"></a>WSL安装</h3><p><strong>0. 前提：开启WSL的systemd（WSL特有步骤）</strong><br>WSL默认不使用systemd，而Docker Engine以systemd服务形式运行。先在Ubuntu终端中创建配置文件：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">tee</span> /etc/wsl.conf <span class="token operator">&lt;&lt;</span><span class="token string">'EOF'
+[boot]
+systemd=true
+EOF</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p><strong>命令作用</strong>：写入<code>/etc/wsl.conf</code>，告诉WSL启动时启用systemd。然后回到Windows PowerShell，彻底关闭WSL使配置生效：</p>
+<pre class="line-numbers language-powershell" data-language="powershell"><code class="language-powershell">wsl <span class="token operator">--</span>shutdown<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>重新打开Ubuntu终端，验证systemd是否运行：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">ps</span> --no-headers <span class="token parameter variable">-o</span> <span class="token function">comm</span> <span class="token number">1</span> <span class="token comment"># 查看PID 1的进程名，输出应为`systemd`。</span>
+<span class="token comment"># 或者</span>
+systemctl list-unit-files <span class="token parameter variable">--type</span><span class="token operator">=</span>service   <span class="token comment"># 【作用】列出服务单元，能看到列表说明systemd已接管</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p><strong>1. 卸载冲突的旧包（官方Uninstall old versions）</strong></p>
+<p>发行版自带的非官方Docker包会与官方包冲突；且Docker Engine把依赖<code>containerd</code>和<code>runc</code>打包成<code>containerd.io</code>，之前单独装过也要卸掉。</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> remove <span class="token variable"><span class="token variable">$(</span>dpkg --get-selections <span class="token function">docker-compose</span> docker-compose-v2 docker-doc podman-docker containerd runc <span class="token operator">|</span> <span class="token function">cut</span> <span class="token parameter variable">-f1</span><span class="token variable">)</span></span>
+<span class="token comment"># 【作用】这是官方现版本的完整命令。拆解：</span>
+<span class="token comment">#   dpkg --get-selections &lt;包名列表>  → 查询这些包的安装状态</span>
+<span class="token comment">#   cut -f1                           → 只保留第一列（包名），过滤掉未安装项由apt自行处理</span>
+<span class="token comment">#   sudo apt remove ...               → 移除实际存在的冲突包</span>
+<span class="token comment"># 注意：apt报"none of these packages installed"是正常的</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<ul>
+<li><code>/var/lib/docker/</code>里的镜像、容器、卷、网络<strong>不会</strong>随卸载自动删除</li>
+</ul>
+<p><strong>2. 添加Docker官方GPG key</strong></p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> update
+<span class="token comment"># 【作用】刷新本地软件包索引，确保后续依赖解析基于最新元数据</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> ca-certificates <span class="token function">curl</span>
+<span class="token comment"># 【作用】ca-certificates提供根CA证书以便HTTPS校验download.docker.com；curl用于下载key</span>
+<span class="token function">sudo</span> <span class="token function">install</span> <span class="token parameter variable">-m</span> 0755 <span class="token parameter variable">-d</span> /etc/apt/keyrings
+<span class="token comment"># 【作用】创建存放密钥环的目录；-d表示当目录创建，-m 0755指定权限为rwxr-xr-x</span>
+<span class="token function">sudo</span> <span class="token function">curl</span> <span class="token parameter variable">-fsSL</span> https://download.docker.com/linux/ubuntu/gpg <span class="token parameter variable">-o</span> /etc/apt/keyrings/docker.asc
+<span class="token comment"># 【作用】下载Docker官方GPG公钥并保存为docker.asc</span>
+<span class="token comment">#   -f 失败时不输出错误页内容  -s 静默 -S 出错仍显示错误信息 -L 跟随重定向</span>
+<span class="token function">sudo</span> <span class="token function">chmod</span> a+r /etc/apt/keyrings/docker.asc
+<span class="token comment"># 【作用】给所有用户加读权限。apt拉取索引时可能需要以非root身份读取该文件，缺这一步会报签名相关错误</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p><strong>3. 把Docker仓库写入apt源（官方deb822写法）</strong></p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">tee</span> /etc/apt/sources.list.d/docker.sources <span class="token operator">&lt;&lt;</span><span class="token string">EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: <span class="token variable"><span class="token variable">$(</span><span class="token builtin class-name">.</span> /etc/os-release <span class="token operator">&amp;&amp;</span> <span class="token builtin class-name">echo</span> <span class="token string">"<span class="token variable">$&#123;UBUNTU_CODENAME<span class="token operator">:-</span>$VERSION_CODENAME&#125;</span>"</span><span class="token variable">)</span></span>
+Components: stable
+Architectures: <span class="token variable"><span class="token variable">$(</span>dpkg --print-architecture<span class="token variable">)</span></span>
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>逐字段说明其【作用】：</p>
+<ul>
+<li><code>sudo tee ... &lt;&lt;EOF</code> —— 用here-document把多行内容写入新建的<code>.sources</code>文件（deb822格式），<code>tee</code>保证有root写权限。</li>
+<li><code>Types: deb</code> —— 声明这是二进制deb包仓库（而非<code>deb-src</code>源码仓库）。</li>
+<li><code>URIs:</code> —— 仓库地址。</li>
+<li><code>Suites:</code> —— 发行版代号。<code>$(. /etc/os-release &amp;&amp; echo &quot;$&#123;UBUNTU_CODENAME:-$VERSION_CODENAME&#125;&quot;)</code>的作用是source系统信息文件后取值：**优先用<code>UBUNTU_CODENAME</code>，为空时才回退到<code>VERSION_CODENAME</code>**。这是官方为兼容Linux Mint等衍生版特意写的——这类系统<code>VERSION_CODENAME</code>可能是Mint自己的名字，会导致404。</li>
+<li><code>Components: stable</code> —— 订阅稳定分支（另有<code>nightly</code>、<code>test</code>）。</li>
+<li><code>Architectures:</code> —— <code>$(dpkg --print-architecture)</code>自动填入本机架构（amd64&#x2F;arm64），避免多架构混装。</li>
+<li><code>Signed-By:</code> —— 指向上一步的公钥，apt用它校验仓库Release文件签名，防止中间人篡改。</li>
+</ul>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> update
+<span class="token comment"># 【作用】再次刷新索引，这次会把Docker仓库的包纳入可安装列表；此步若报签名/GPG错误，说明第3步的key没配好</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
+<blockquote>
+<p>老写法（<code>echo &quot;deb [arch=... signed-by=...] ...&quot; | sudo tee /etc/apt/sources.list.d/docker.list</code>）功能等价，新装建议用上面的<code>.sources</code>形式。</p>
+</blockquote>
+<p><strong>4. 安装Docker五个官方包</strong></p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>各包【作用】：</p>
+<table>
+<thead>
+<tr>
+<th align="center">包名</th>
+<th align="center">作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="center"><code>docker-ce</code></td>
+<td align="center">Docker Engine守护进程本体（Community Edition）</td>
+</tr>
+<tr>
+<td align="center"><code>docker-ce-cli</code></td>
+<td align="center"><code>docker</code> 命令行客户端</td>
+</tr>
+<tr>
+<td align="center"><code>containerd.io</code></td>
+<td align="center">捆绑的containerd运行时 + runc，负责真正拉起容器</td>
+</tr>
+<tr>
+<td align="center"><code>docker-buildx-plugin</code></td>
+<td align="center">Buildx插件，提供<code>docker buildx</code>，支持多平台构建等新特性</td>
+</tr>
+<tr>
+<td align="center"><code>docker-compose-plugin</code></td>
+<td align="center">ComposeV2插件，命令形态为<code>docker compose</code>（无连字符）</td>
+</tr>
+</tbody></table>
+<p>想锁定版本时（官方 Specific version 路径）：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">apt</span> list --all-versions docker-ce
+<span class="token comment"># 【作用】列出仓库中可用的docker-ce版本号，形如docker-ce/noble 5:29.10.1-1~ubuntu.24.04~noble</span>
+
+<span class="token assign-left variable">VERSION_STRING</span><span class="token operator">=</span><span class="token number">5</span>:29.10.1-1~ubuntu.24.04~noble
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> docker-ce<span class="token operator">=</span><span class="token variable">$VERSION_STRING</span> docker-ce-cli<span class="token operator">=</span><span class="token variable">$VERSION_STRING</span> containerd.io docker-buildx-plugin docker-compose-plugin
+<span class="token comment"># 【作用】把engine与cli固定到同一版本安装，避免版本错配；注意带epoch前缀"5:"要照抄</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p><strong>5. 启动并验证服务</strong></p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> systemctl status <span class="token function">docker</span>
+<span class="token comment"># 【作用】官方文档要求安装后检查服务是否active(running)。注意此时不应再执行enable——WSL每次开机需手动start，或改用下面的service方式</span>
+<span class="token function">sudo</span> systemctl start <span class="token function">docker</span>
+<span class="token comment"># 【作用】若上一步显示未运行，则手动启动守护进程</span>
+<span class="token function">sudo</span> <span class="token function">docker</span> run hello-world
+<span class="token comment"># 【作用】官方验收命令：下载测试镜像并在容器中运行，容器打印确认信息后自动退出。看到"Hello from Docker!"即成功</span>
+<span class="token function">docker</span> compose version
+<span class="token comment"># 【作用】顺带确认Compose V2插件可用（可选自检）</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>如果<code>systemctl</code>不可用或不想开systemd，可退化为：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">service</span> <span class="token function">docker</span> start    <span class="token comment"># 【作用】用SysV风格脚本启动daemon（部分第三方指南采用此法）</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>排查用：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">journalctl <span class="token parameter variable">-u</span> <span class="token function">docker</span> <span class="token parameter variable">-b</span>      <span class="token comment"># 【作用】查看本次启动会话中docker服务的日志，定位启动失败原因</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p><strong>6. 免sudo使用docker（官方 Linux post-install）</strong></p>
+<p>官方Tip明确说明原因：**<code>docker</code>用户组已存在但成员为空，所以必须用<code>sudo</code>。**</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">sudo</span> <span class="token function">usermod</span> <span class="token parameter variable">-aG</span> <span class="token function">docker</span> <span class="token environment constant">$USER</span>
+<span class="token comment"># 【作用】把当前用户追加(-a)到docker组(-G)，使其有权访问/var/run/docker.sock</span>
+newgrp <span class="token function">docker</span>
+<span class="token comment"># 【作用】在当前shell立即加载新组成员身份，免去注销重登；也可直接关掉WSL重进</span>
+<span class="token function">docker</span> run hello-world
+<span class="token comment"># 【作用】不带sudo复验一次，成功即完成配置</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>⚠️ 安全提示（官方文档写明）：<code>docker</code>组成员等同于拥有root级权限，因为可以任意挂载宿主文件系统进容器。共享机器上慎用。</p>
+<p><strong>附：升级与卸载</strong></p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 升级：重复步骤4选择新版本号即可（官方Upgrade指引）</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> update                      <span class="token comment"># 【作用】刷新索引拿到最新候选版本</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+<span class="token comment"># 卸载</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+<span class="token comment"># 【作用】purge比remove更彻底，同时删除包及其配置文件；额外包含rootless辅助包</span>
+
+<span class="token comment"># 数据需手动删：/var/lib/docker、/var/lib/containerd（官方提示卸载不会自动清除）</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+
 <h2 id="卸载"><a href="#卸载" class="headerlink" title="卸载"></a>卸载</h2><p><strong>CentOS上卸载</strong></p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 停止所有运行的容器</span>
 <span class="token function">sudo</span> <span class="token function">docker</span> stop <span class="token variable"><span class="token variable">$(</span><span class="token function">docker</span> <span class="token function">ps</span> <span class="token parameter variable">-aq</span><span class="token variable">)</span></span>

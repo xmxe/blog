@@ -232,6 +232,173 @@ systemctl status docker
 docker -v
 ```
 
+### WSL安装
+
+**0. 前提：开启WSL的systemd（WSL特有步骤）**
+WSL默认不使用systemd，而Docker Engine以systemd服务形式运行。先在Ubuntu终端中创建配置文件：
+
+```bash
+sudo tee /etc/wsl.conf <<'EOF'
+[boot]
+systemd=true
+EOF
+```
+
+**命令作用**：写入`/etc/wsl.conf`，告诉WSL启动时启用systemd。然后回到Windows PowerShell，彻底关闭WSL使配置生效：
+
+```powershell
+wsl --shutdown
+```
+重新打开Ubuntu终端，验证systemd是否运行：
+
+```bash
+ps --no-headers -o comm 1 # 查看PID 1的进程名，输出应为`systemd`。
+# 或者
+systemctl list-unit-files --type=service   # 【作用】列出服务单元，能看到列表说明systemd已接管
+```
+
+**1. 卸载冲突的旧包（官方Uninstall old versions）**
+
+发行版自带的非官方Docker包会与官方包冲突；且Docker Engine把依赖`containerd`和`runc`打包成`containerd.io`，之前单独装过也要卸掉。
+
+```bash
+sudo apt remove $(dpkg --get-selections docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
+# 【作用】这是官方现版本的完整命令。拆解：
+#   dpkg --get-selections <包名列表>  → 查询这些包的安装状态
+#   cut -f1                           → 只保留第一列（包名），过滤掉未安装项由apt自行处理
+#   sudo apt remove ...               → 移除实际存在的冲突包
+# 注意：apt报"none of these packages installed"是正常的
+```
+
+- `/var/lib/docker/`里的镜像、容器、卷、网络**不会**随卸载自动删除
+
+**2. 添加Docker官方GPG key**
+
+```bash
+sudo apt update
+# 【作用】刷新本地软件包索引，确保后续依赖解析基于最新元数据
+sudo apt install ca-certificates curl
+# 【作用】ca-certificates提供根CA证书以便HTTPS校验download.docker.com；curl用于下载key
+sudo install -m 0755 -d /etc/apt/keyrings
+# 【作用】创建存放密钥环的目录；-d表示当目录创建，-m 0755指定权限为rwxr-xr-x
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+# 【作用】下载Docker官方GPG公钥并保存为docker.asc
+#   -f 失败时不输出错误页内容  -s 静默 -S 出错仍显示错误信息 -L 跟随重定向
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+# 【作用】给所有用户加读权限。apt拉取索引时可能需要以非root身份读取该文件，缺这一步会报签名相关错误
+```
+
+**3. 把Docker仓库写入apt源（官方deb822写法）**
+
+```bash
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+```
+
+逐字段说明其【作用】：
+- `sudo tee ... <<EOF` —— 用here-document把多行内容写入新建的`.sources`文件（deb822格式），`tee`保证有root写权限。
+- `Types: deb` —— 声明这是二进制deb包仓库（而非`deb-src`源码仓库）。
+- `URIs:` —— 仓库地址。
+- `Suites:` —— 发行版代号。`$(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")`的作用是source系统信息文件后取值：**优先用`UBUNTU_CODENAME`，为空时才回退到`VERSION_CODENAME`**。这是官方为兼容Linux Mint等衍生版特意写的——这类系统`VERSION_CODENAME`可能是Mint自己的名字，会导致404。
+- `Components: stable` —— 订阅稳定分支（另有`nightly`、`test`）。
+- `Architectures:` —— `$(dpkg --print-architecture)`自动填入本机架构（amd64/arm64），避免多架构混装。
+- `Signed-By:` —— 指向上一步的公钥，apt用它校验仓库Release文件签名，防止中间人篡改。
+
+```bash
+sudo apt update
+# 【作用】再次刷新索引，这次会把Docker仓库的包纳入可安装列表；此步若报签名/GPG错误，说明第3步的key没配好
+```
+
+> 老写法（`echo "deb [arch=... signed-by=...] ..." | sudo tee /etc/apt/sources.list.d/docker.list`）功能等价，新装建议用上面的`.sources`形式。
+
+**4. 安装Docker五个官方包**
+
+```bash
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+各包【作用】：
+
+| 包名 | 作用 |
+|:-:|:-:|
+| `docker-ce` | Docker Engine守护进程本体（Community Edition） |
+| `docker-ce-cli` | `docker` 命令行客户端 |
+| `containerd.io` | 捆绑的containerd运行时 + runc，负责真正拉起容器 |
+| `docker-buildx-plugin` | Buildx插件，提供`docker buildx`，支持多平台构建等新特性 |
+| `docker-compose-plugin` | ComposeV2插件，命令形态为`docker compose`（无连字符） |
+
+想锁定版本时（官方 Specific version 路径）：
+
+```bash
+apt list --all-versions docker-ce
+# 【作用】列出仓库中可用的docker-ce版本号，形如docker-ce/noble 5:29.10.1-1~ubuntu.24.04~noble
+
+VERSION_STRING=5:29.10.1-1~ubuntu.24.04~noble
+sudo apt install docker-ce=$VERSION_STRING docker-ce-cli=$VERSION_STRING containerd.io docker-buildx-plugin docker-compose-plugin
+# 【作用】把engine与cli固定到同一版本安装，避免版本错配；注意带epoch前缀"5:"要照抄
+```
+
+**5. 启动并验证服务**
+
+```bash
+sudo systemctl status docker
+# 【作用】官方文档要求安装后检查服务是否active(running)。注意此时不应再执行enable——WSL每次开机需手动start，或改用下面的service方式
+sudo systemctl start docker
+# 【作用】若上一步显示未运行，则手动启动守护进程
+sudo docker run hello-world
+# 【作用】官方验收命令：下载测试镜像并在容器中运行，容器打印确认信息后自动退出。看到"Hello from Docker!"即成功
+docker compose version
+# 【作用】顺带确认Compose V2插件可用（可选自检）
+```
+
+如果`systemctl`不可用或不想开systemd，可退化为：
+
+```bash
+sudo service docker start    # 【作用】用SysV风格脚本启动daemon（部分第三方指南采用此法）
+```
+
+排查用：
+
+```bash
+journalctl -u docker -b      # 【作用】查看本次启动会话中docker服务的日志，定位启动失败原因
+```
+
+**6. 免sudo使用docker（官方 Linux post-install）**
+
+官方Tip明确说明原因：**`docker`用户组已存在但成员为空，所以必须用`sudo`。**
+
+```bash
+sudo usermod -aG docker $USER
+# 【作用】把当前用户追加(-a)到docker组(-G)，使其有权访问/var/run/docker.sock
+newgrp docker
+# 【作用】在当前shell立即加载新组成员身份，免去注销重登；也可直接关掉WSL重进
+docker run hello-world
+# 【作用】不带sudo复验一次，成功即完成配置
+```
+
+⚠️ 安全提示（官方文档写明）：`docker`组成员等同于拥有root级权限，因为可以任意挂载宿主文件系统进容器。共享机器上慎用。
+
+**附：升级与卸载**
+
+```bash
+# 升级：重复步骤4选择新版本号即可（官方Upgrade指引）
+sudo apt-get update                      # 【作用】刷新索引拿到最新候选版本
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# 卸载
+sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+# 【作用】purge比remove更彻底，同时删除包及其配置文件；额外包含rootless辅助包
+
+# 数据需手动删：/var/lib/docker、/var/lib/containerd（官方提示卸载不会自动清除）
+```
+
+
 ## 卸载
 
 **CentOS上卸载**

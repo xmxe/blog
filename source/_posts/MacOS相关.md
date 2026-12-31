@@ -119,6 +119,11 @@ quicklook插件安装：将下载的.qlgenerator文件移动到`~/Library/QuickL
 | [Microsoft_Outlook_Installer.pkg](https://go.microsoft.com/fwlink/?linkid=525137) | [Microsoft_Remote_Desktop_installer.pkg](https://go.microsoft.com/fwlink/?linkid=868963) | [Microsoft_AutoUpdate_Updater.pkg](https://go.microsoft.com/fwlink/?linkid=830196) |
 | [Microsoft_Office_License_Removal.pkg](https://go.microsoft.com/fwlink/?linkid=849815) | [Microsoft 365 and Office.pkg](https://go.microsoft.com/fwlink/?linkid=525133) | [Microsoft 365 and Office_BusinessPro.pkg](https://go.microsoft.com/fwlink/?linkid=2009112) |
 
+### 类WSL应用
+
+**Apple Container Machine**
+
+**Lima**
 
 ### 其他
 
